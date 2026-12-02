@@ -50,6 +50,29 @@ multiplies them. For Part 2, every chosen ID must occur strictly fewer times tha
 every unchosen ID in the input. Part 1 reverses that comparison. This permits a tie
 between two winners and rules out a tie across the cutoff.
 
+## Day 2 · Fulminating Farmland
+
+Part 1 follows a program on a track of six repeating colors. Asking for the
+current color advances a full lap. Starting at red, the public program
+`obbvb` visits positions 1, 4, 10, 11, and 16.
+
+Part 2 rearranges the same instructions, choosing the longest available step
+at each turn. Starting from red, this groups the colors in the order red,
+violet, blue, green, yellow, orange. The public program `rybryb` becomes
+`rrbbyy` and travels 32. The Lean theorem `rearrange_spec` proves that the
+rearrangement preserves every instruction and obeys the greedy rule.
+
+The [worked example and proof](Day02/article.pdf) derives the next waypoint
+from its lap and phase. The [shared cyclic-track lemma](Shared/Cyclic.lean)
+proves that this is the first eligible waypoint. The [route theorem](Day02/FulminatingFarmland.lean)
+proves that the [executable](Day02/Day02.lean) computes the unique legal endpoint.
+
+```sh
+lake exe day02 1 < Day02/example.txt   # 16
+lake exe day02 2 < Day02/example-part2.txt   # 32
+typst compile --root . Day02/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,

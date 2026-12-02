@@ -1,9 +1,9 @@
 name = "advent-of-code-2026"
-defaultTargets = ["day01"]
+defaultTargets = ["day01", "day02"]
 
 [[lean_lib]]
 name = "Shared"
-roots = ["Shared.Histogram"]
+roots = ["Shared.Histogram", "Shared.Cyclic"]
 
 [[lean_lib]]
 name = "DustyShed"
@@ -13,3 +13,12 @@ srcDir = "Day01"
 name = "day01"
 root = "Day01"
 srcDir = "Day01"
+
+[[lean_lib]]
+name = "FulminatingFarmland"
+srcDir = "Day02"
+
+[[lean_exe]]
+name = "day02"
+root = "Day02"
+srcDir = "Day02"
