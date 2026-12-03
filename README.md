@@ -73,6 +73,31 @@ lake exe day02 2 < Day02/example-part2.txt   # 32
 typst compile --root . Day02/article.typ
 ```
 
+## Day 3 · Foggy Forest
+
+Part 1 counts axis-aligned squares with a tree at each corner. Each square is
+identified by its top-left row, column, and positive side length. The
+[public example](Day03/example.txt) has four squares of side two and one of
+side four. Trees between the corners are allowed.
+
+The [illustrated article](Day03/article.pdf) follows the five squares through
+the enumeration. The [Part 1 proof](Day03/FoggyForest.lean) shows that the
+[solver](Day03/Day03.lean) counts each valid square exactly once.
+
+Part 2 includes every rotation. In the [seven-by-seven example](Day03/example-part2.txt),
+the four side midpoints of the outer square form a sixth square. The
+[rotation proof](Day03/FoggyForest/Rotation.lean) shows how the four corners
+uniquely determine a bounding box and two offsets, including the axis-aligned case.
+The [quotient proof](Day03/FoggyForest/Quotient.lean) identifies all orderings
+of those corners, proves the universal property for permutation-invariant
+functions, and gives each resulting square exactly one index below the solver's answer.
+
+```sh
+lake exe day03 1 < Day03/example.txt   # 5
+lake exe day03 2 < Day03/example-part2.txt   # 6
+typst compile --root . Day03/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
