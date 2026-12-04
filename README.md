@@ -98,6 +98,39 @@ lake exe day03 2 < Day03/example-part2.txt   # 6
 typst compile --root . Day03/article.typ
 ```
 
+## Day 4 · Perilous Pier
+
+Part 1 finds the shortest repeating instruction word consistent with the
+visible colors of each barcode. A candidate period works exactly when
+positions sharing a printer slot agree wherever both colors are known.
+The six rows in the [public example](Day04/example.txt) individually cost
+3, 2, 5, 4, 1, and 1 instructions.
+
+The [article](Day04/article.pdf) illustrates a slot conflict and proves
+why the first feasible length is optimal. The [Lean specification and
+proofs](Day04/PerilousPier.lean) connect the [executable](Day04/Day04.lean)
+to the [shared partial-assignment proof](Shared/PartialAssignment.lean).
+
+Part 2 removes the line breaks and prints one continuous barcode. The
+[second example](Day04/example-part2.txt) has 70 marks and needs 16
+instructions. The article gives five pairs of visible marks that exclude
+every shorter word. In Lean, `fits_append_iff` proves how the printer's
+position carries across a fragment boundary.
+
+Two universal properties connect these results. The [image factorization
+proof](Shared/Factorization.lean) shows why the observed slots have a unique
+coloring. The [free-monoid extension](Shared/Kleisli.lean) shows why the
+action of one mark determines how every fragment acts. The [printer
+semantics](Day04/PerilousPier/Semantics.lean) proves that a period passes
+the executable's test exactly when some word of that length can read the
+entire barcode from slot zero.
+
+```sh
+lake exe day04 1 < Day04/example.txt   # 16
+lake exe day04 2 < Day04/example-part2.txt   # 16
+typst compile --root . Day04/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,

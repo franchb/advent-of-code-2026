@@ -1,9 +1,9 @@
 name = "advent-of-code-2026"
-defaultTargets = ["day01", "day02", "day03", "FoggyForest"]
+defaultTargets = ["day01", "day02", "day03", "FoggyForest", "day04", "PerilousPier"]
 
 [[lean_lib]]
 name = "Shared"
-roots = ["Shared.Histogram", "Shared.Cyclic", "Shared.Enumeration"]
+roots = ["Shared.Histogram", "Shared.Cyclic", "Shared.Enumeration", "Shared.PartialAssignment", "Shared.Factorization", "Shared.Kleisli"]
 
 [[lean_lib]]
 name = "DustyShed"
@@ -32,3 +32,13 @@ roots = ["FoggyForest", "FoggyForest.Quotient"]
 name = "day03"
 root = "Day03"
 srcDir = "Day03"
+
+[[lean_lib]]
+name = "PerilousPier"
+srcDir = "Day04"
+roots = ["PerilousPier", "PerilousPier.Semantics"]
+
+[[lean_exe]]
+name = "day04"
+root = "Day04"
+srcDir = "Day04"
