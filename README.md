@@ -131,6 +131,25 @@ lake exe day04 2 < Day04/example-part2.txt   # 16
 typst compile --root . Day04/article.typ
 ```
 
+## Day 5 · Rhythmic Factory
+
+Two sequences of microwave button presses can produce the same display. Part 1
+sums the distinct displays reachable from zero in at most three presses. Part 2
+permits any number of presses on a four-digit screen. An overflowing press
+leaves the display unchanged.
+
+The [article](Day05/article.pdf) works through the [public keypad](Day05/example.txt)
+and explains why the two sums count each reachable value once. The
+[button semantics and sum theorems](Day05/RhythmicFactory.lean) use shared proofs
+for [bounded words](Shared/Reachability.lean) and
+[finite reachability](Shared/Reachability/Closure.lean).
+
+```sh
+lake exe day05 1 < Day05/example.txt   # 4268
+lake exe day05 2 < Day05/example.txt   # 35332647
+typst compile --root . Day05/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
