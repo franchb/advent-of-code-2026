@@ -150,6 +150,26 @@ lake exe day05 2 < Day05/example.txt   # 35332647
 typst compile --root . Day05/article.typ
 ```
 
+## Day 6 · Obscured Airfield
+
+Two breadth-first searches from adjacent corners recover a coordinate chart for
+the wire grid. Part 1 looks up its center. Part 2 fits the chart to three survey
+points and finds the position of light 2026. The [article](Day06/article.pdf)
+derives the distance formulas and works through the [public example](Day06/example.txt).
+The [Lean proofs](Day06/ObscuredAirfield.lean) connect both answers to a chart
+checked against every wire. The [Typst source](Day06/article.typ) includes the
+diagram and bibliography.
+
+```sh
+lake exe day06 1 < Day06/example.txt             # 6
+lake exe day06 2 --example < Day06/example.txt   # 12,22
+lake exe day06 2 < inputs/day06.txt
+typst compile --root . Day06/article.typ
+```
+
+The example flag selects the public survey and light 7. Plain `2` uses the
+three coordinates from the puzzle and selects light 2026.
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
