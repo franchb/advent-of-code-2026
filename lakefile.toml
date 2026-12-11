@@ -1,9 +1,9 @@
 name = "advent-of-code-2026"
-defaultTargets = ["day01", "day02", "day03", "FoggyForest", "day04", "PerilousPier", "day05", "day06", "day07", "day08", "day09"]
+defaultTargets = ["day01", "day02", "day03", "FoggyForest", "day04", "PerilousPier", "day05", "day06", "day07", "day08", "day09", "day10"]
 
 [[lean_lib]]
 name = "Shared"
-roots = ["Shared.Histogram", "Shared.Cyclic", "Shared.Enumeration", "Shared.PartialAssignment", "Shared.Factorization", "Shared.Kleisli", "Shared.Reachability", "Shared.Reachability.Closure", "Shared.Consensus", "Shared.FlatEvidence", "Shared.LinearForm", "Shared.ListWindow", "Shared.Triangular", "Shared.DomainFilter"]
+roots = ["Shared.Histogram", "Shared.Cyclic", "Shared.Enumeration", "Shared.PartialAssignment", "Shared.Factorization", "Shared.Kleisli", "Shared.Reachability", "Shared.Reachability.Closure", "Shared.Consensus", "Shared.FlatEvidence", "Shared.LinearForm", "Shared.ListWindow", "Shared.Triangular", "Shared.DomainFilter", "Shared.Assignment", "Shared.ShortestWord"]
 
 [[lean_lib]]
 name = "DustyShed"
@@ -90,3 +90,13 @@ roots = ["PeacefulParlor", "PeacefulParlor.Circuit"]
 name = "day09"
 root = "Day09"
 srcDir = "Day09"
+
+[[lean_lib]]
+name = "IcyExpanse"
+srcDir = "Day10"
+roots = ["IcyExpanse", "IcyExpanse.Broadcast"]
+
+[[lean_exe]]
+name = "day10"
+root = "Day10"
+srcDir = "Day10"
