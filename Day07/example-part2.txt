@@ -1,0 +1,4 @@
+B is +6,-4 from X
+X is between A and B
+A is at 2,10
+G is +0,-0 from H
