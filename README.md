@@ -241,6 +241,22 @@ lake exe day10 2 < Day10/example.txt   # 11424
 typst compile --root . Day10/article.typ
 ```
 
+## Day 11 · Sprawling Warehouse
+
+The [Lean interpreter](Day11/SprawlingWarehouse.lean) starts the accumulator at
+2026 in Part 1. Each line tests its guard against the incoming value before
+adding an offset or subtracting the accumulator from a constant. The [article](Day11/article.pdf)
+traces the [public example](Day11/example.txt) to output 3545. Part 2 counts
+all integer inputs that produce item 2026. The [counting solver and proof](Day11/SprawlingWarehouse/Fibres.lean)
+transport multiplicities as [step functions](Shared/StepFunction.lean).
+The public program has 40 such inputs.
+
+```sh
+lake exe day11 1 < Day11/example.txt   # 3545
+lake exe day11 2 < Day11/example.txt   # 40
+typst compile --root . Day11/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
