@@ -203,6 +203,25 @@ lake exe day08 2 < Day08/example.txt   # edebcaac
 typst compile --root . Day08/article.typ
 ```
 
+## Day 9 · Peaceful Parlor
+
+Which traces on a damaged board can the printer already draw? The
+[Lean solver](Day09/PeacefulParlor.lean) removes shapes whose ports disagree
+with every candidate across an edge. The [fixed-point proof](Shared/DomainFilter.lean)
+shows that filtering terminates. Every valid completion contains each trace
+that contributes to the print time. The [article](Day09/article.pdf) compares
+two complete repairs of the [public sketch](Day09/example.txt) and works
+through the bill row by row. Part 2 rules out any choice that closes a loop
+while traces remain outside it. The [single-circuit solver and proof](Day09/PeacefulParlor/Circuit.lean)
+check the complete layout against the sketch and certify that every trace is
+reachable from one starting cell.
+
+```sh
+lake exe day09 1 < Day09/example.txt   # 290521
+lake exe day09 2 < Day09/example.txt   # 662985
+typst compile --root . Day09/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
