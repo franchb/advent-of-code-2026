@@ -186,6 +186,23 @@ lake exe day07 2 < Day07/example-part2.txt   # 8,6
 typst compile --root . Day07/article.typ
 ```
 
+## Day 8 · Word Pass
+
+Part 1 extends a seed by appending reversed blocks. The [public example](Day08/example.txt)
+starts its password on the final letter of step 10 and ends it in step 11.
+The [Lean proof](Day08/WordPass.lean) shows that all stages covering the window
+give the same answer and that two seed letters suffice for every finite request.
+Part 2 adds $10^{14}$ to the start. The [random-access solver](Day08/WordPass/RandomAccess.lean)
+finds each letter by tracing reversed copies back to the seed. Lean proves this
+agrees with building the word at the shifted start. The [article](Day08/article.pdf)
+works through both methods.
+
+```sh
+lake exe day08 1 < Day08/example.txt   # dceacbed
+lake exe day08 2 < Day08/example.txt   # edebcaac
+typst compile --root . Day08/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
