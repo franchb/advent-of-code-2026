@@ -170,6 +170,22 @@ typst compile --root . Day06/article.typ
 The example flag selects the public survey and light 7. Plain `2` uses the
 three coordinates from the puzzle and selects light 2026.
 
+## Day 7 · Lava Flows
+
+Part 1 follows [forward derivations](Day07/LavaFlows.lean) to find the shovel.
+Part 2 treats the same clues as simultaneous rational equations. The
+[elimination proof](Day07/LavaFlows/Equations.lean) shows that the returned
+position of X agrees with every layout satisfying the clues, even when other
+locations can move. The [article](Day07/article.pdf) works through the
+[public shovel example](Day07/example.txt) and a
+[constructed barrel example](Day07/example-part2.txt) with a cyclic dependency.
+
+```sh
+lake exe day07 1 < Day07/example.txt         # 10185,13797
+lake exe day07 2 < Day07/example-part2.txt   # 8,6
+typst compile --root . Day07/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,

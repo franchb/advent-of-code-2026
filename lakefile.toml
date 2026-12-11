@@ -1,9 +1,9 @@
 name = "advent-of-code-2026"
-defaultTargets = ["day01", "day02", "day03", "FoggyForest", "day04", "PerilousPier", "day05", "day06"]
+defaultTargets = ["day01", "day02", "day03", "FoggyForest", "day04", "PerilousPier", "day05", "day06", "day07"]
 
 [[lean_lib]]
 name = "Shared"
-roots = ["Shared.Histogram", "Shared.Cyclic", "Shared.Enumeration", "Shared.PartialAssignment", "Shared.Factorization", "Shared.Kleisli", "Shared.Reachability", "Shared.Reachability.Closure", "Shared.Consensus"]
+roots = ["Shared.Histogram", "Shared.Cyclic", "Shared.Enumeration", "Shared.PartialAssignment", "Shared.Factorization", "Shared.Kleisli", "Shared.Reachability", "Shared.Reachability.Closure", "Shared.Consensus", "Shared.FlatEvidence", "Shared.LinearForm"]
 
 [[lean_lib]]
 name = "DustyShed"
@@ -60,3 +60,13 @@ srcDir = "Day06"
 name = "day06"
 root = "Day06"
 srcDir = "Day06"
+
+[[lean_lib]]
+name = "LavaFlows"
+srcDir = "Day07"
+roots = ["LavaFlows", "LavaFlows.Equations"]
+
+[[lean_exe]]
+name = "day07"
+root = "Day07"
+srcDir = "Day07"
