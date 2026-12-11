@@ -222,6 +222,25 @@ lake exe day09 2 < Day09/example.txt   # 662985
 typst compile --root . Day09/article.typ
 ```
 
+## Day 10 · Icy Expanse
+
+In Part 1, each instruction moves one robot into an empty neighboring cell. The
+[Lean solver](Day10/IcyExpanse.lean) pairs robots with distinct shelters
+using a [minimum-cost assignment](Shared/Assignment.lean), then certifies
+a collision-free schedule that attains its cost. The [article](Day10/article.pdf)
+derives the lower bound and works through a corridor where one robot initially
+blocks another. In Part 2, all robots receive the same direction, even after
+they enter a shelter. The [broadcast solver](Day10/IcyExpanse/Broadcast.lean)
+searches the joint positions and [proves the shortest accepted word length](Shared/ShortestWord.lean).
+The three [public regions](Day10/example.txt) need 28, 36, and 48 individual moves,
+or 21, 16, and 34 broadcasts.
+
+```sh
+lake exe day10 1 < Day10/example.txt   # 48384
+lake exe day10 2 < Day10/example.txt   # 11424
+typst compile --root . Day10/article.typ
+```
+
 ## Adding another day
 
 Follow the [repository guidelines](AGENTS.md) for the day folder, Lake target,
